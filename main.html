@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Elieser Pereira — SRE & AI Infrastructure Consultant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 24px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, #0b1120, #020617 55%, #020617 100%);
+      box-shadow:
+        0 24px 80px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      padding: 28px 20px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .page { padding: 32px 40px 28px; }
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      padding-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .identity {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      border: 2px solid rgba(148, 163, 184, 0.7);
+      padding: 2px;
+      background: radial-gradient(circle at top, #38bdf8, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+    }
+
+    .headline h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    .headline h2 {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .status-pill span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    .contact-block {
+      font-size: 0.86rem;
+      background: radial-gradient(circle at top right, rgba(15, 118, 110, 0.25), rgba(15, 23, 42, 0.55));
+      border-radius: 18px;
+      padding: 10px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .contact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      color: #cbd5f5;
+      margin-bottom: 6px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-item span.key {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item span.value {
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    main {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 880px) {
+      main {
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+        gap: 22px;
+      }
+    }
+
+    .card {
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      background: linear-gradient(140deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .card p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    li + li { margin-top: 4px; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+      color: #cbd5f5;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 5px;
+    }
+
+    footer {
+      margin-top: 20px;
+      border-top: 1px solid rgba(55, 65, 81, 0.7);
+      padding-top: 10px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="identity">
+        <div class="avatar">
+          <!-- Replace profile.jpg with your actual photo file name -->
+          <img src="elieser.png" alt="Portrait of Elieser Pereira" />
+        </div>
+        <div class="headline">
+          <h1>Elieser Pereira</h1>
+          <h2>SRE &amp; Software Engineer — Kubernetes &amp; AI Infrastructure Consultant</h2>
+          <div class="status-pill">
+            <span class="dot"></span>
+            <span>Independent Contractor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <div class="contact-label">Business Information</div>
+        <div class="contact-row">
+          <div class="contact-item">
+            <span class="key">Name</span>
+            <span class="value">Elieser Pereira</span>
+          </div>
+          <div class="contact-item">
+            <span class="key">Email</span>
+            <span class="value">elieser.pereiraa@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="key">Phone</span>
+            <span class="value">+54 911 28053716</span>
+          </div>
+          <div class="contact-item">
+            <span class="key">Business Address</span>
+            <span class="value">Laprida 1091 5B</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h3>About My Work</h3>
+        <p>
+          I work as an independent contractor focused on Site Reliability Engineering
+          and cloud-native infrastructure. I help organizations design, build, and
+          operate reliable platforms for AI/ML workloads, with a strong emphasis on
+          Kubernetes, autoscaling, and production-grade observability.
+        </p>
+        <p>
+          My work includes consulting, hands-on engineering, and technical guidance
+          for teams adopting GPU-based model serving and modern DevOps practices.
+        </p>
+        <div class="pill-row">
+          <span class="pill">SRE &amp; DevOps</span>
+          <span class="pill">Kubernetes Platforms</span>
+          <span class="pill">AI/ML Inference</span>
+          <span class="pill">Autoscaling &amp; Reliability</span>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3>Services Offered</h3>
+        <ul>
+          <li>Kubernetes cluster and platform design for AI/ML workloads</li>
+          <li>GPU-based inference infrastructure and autoscaling strategies</li>
+          <li>SRE consulting: reliability, performance and incident response</li>
+          <li>DevOps workflows, CI/CD pipelines and cloud architecture review</li>
+        </ul>
+        <p class="note">
+          This page serves as my official business profile and confirms my activity as
+          an independent contractor.
+        </p>
+      </aside>
+
+      <section class="card">
+        <h3>Selected Focus Areas</h3>
+        <p>
+          I regularly engage with open-source and cloud-native communities, working on
+          topics such as:
+        </p>
+        <ul>
+          <li>Kubernetes-based AI platforms and autoscaling approaches</li>
+          <li>High-performance infrastructure for LLMs and inference workloads</li>
+          <li>Observability, testing, and release engineering for distributed systems</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>Contact &amp; Availability</h3>
+        <p>
+          For contracting, collaborations, or consulting engagements, you can reach me at:
+        </p>
+        <ul>
+          <li>Email: <a href="mailto:elieser.pereiraa@gmail.com">elieser.pereiraa@gmail.com</a></li>
+          <li>Phone / WhatsApp: <a href="tel:+5491128053716">+54 911 28053716</a></li>
+        </ul>
+        <p class="note">
+          Please include a brief description of your project and preferred timelines.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2025 Elieser Pereira — Independent Contractor</span>
+      <span>This page is used to verify my professional business activity.</span>
+    </footer>
+  </div>
+</body>
+</html>
